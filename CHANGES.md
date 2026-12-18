@@ -9,6 +9,15 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Fixed
+
+- A corrupted file in the local cache raising a `PermissionError` on Windows,
+  or an `UnboundLocalError` or `TypeError` on any system, instead of being
+  removed and downloaded again.
+- An interrupted download leaving a partial file in the local cache.
+- `LDPSetCreator` downloading the `vis-lowres` files after removing a corrupted
+  file of another dataset.
+
 ### Removed
 
 - The `ldtk.qe` module with the `QE` and `TabulatedQE` classes. They were

@@ -173,9 +173,16 @@ class Client(object):
                         os.mkdir(join(self._cache, f._zstr))
                     if not f.local_exists or force:
                         ftp.cwd(f._zstr)
-                        localfile = open(f.local_path, 'wb')
-                        ftp.retrbinary('RETR ' + f.name, localfile.write)
-                        localfile.close()
+                        # Download to a temporary file, so that an interrupted download
+                        # cannot leave a partial file in the cache.
+                        partial_path = f.local_path + '.part'
+                        try:
+                            with open(partial_path, 'wb') as localfile:
+                                ftp.retrbinary('RETR ' + f.name, localfile.write)
+                            os.replace(partial_path, f.local_path)
+                        finally:
+                            if exists(partial_path):
+                                os.remove(partial_path)
                         ftp.cwd('..')
                         self.not_cached -= 1
                         pb.update(1)
@@ -188,21 +195,34 @@ class Client(object):
         return False
 
     def check_file_corruption(self, files):
-        """Checks local cache for corrupted files."""
+        """Removes the corrupted files from the local cache.
 
-        with warnings.catch_warnings():
-            warnings.simplefilter('error', category=AstropyWarning)
-            corrupt = False
-            for file in files:
-                if exists(file) and file.endswith('.fits'):
-                    try:
-                        with pf.open(file, checksum=True) as hdul:
-                            pass
-                    except (AstropyWarning, OSError):
-                        corrupt = True
-                        del hdul[0].data
-                        os.remove(file)
-            return corrupt
+        Returns ``True`` if any of the files was corrupted.
+        """
+        corrupt = False
+        for file in files:
+            if exists(file) and file.endswith('.fits') and self._is_corrupt(file):
+                corrupt = True
+                os.remove(file)
+        return corrupt
+
+    @staticmethod
+    def _is_corrupt(file) -> bool:
+        """Tests whether a FITS file is unreadable or fails its checksums.
+
+        The file is read through a file object opened here and without memory mapping, so it
+        is guaranteed to be closed when the method returns, whether or not the reading fails.
+        Windows refuses to remove a file that is still open.
+        """
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter('error', category=AstropyWarning)
+                with open(file, 'rb') as f:
+                    with pf.open(f, checksum=True, memmap=False, lazy_load_hdus=False):
+                        pass
+        except Exception:
+            return True
+        return False
 
     @property
     def local_filenames(self):
