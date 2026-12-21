@@ -119,7 +119,7 @@ coefficient input, so index it before passing slices on.
 - Docstrings follow the NumPy style (numpydoc).
 - Wavelengths are in nanometres throughout. The PHOENIX FITS headers store
   them in Ångström, and they are converted when the files are read.
-- The code must run on Python 3.8, the oldest version tested in CI.
+- The code must run on Python 3.10, the oldest version tested in CI.
 
 Build the documentation with `make -C docs html`; the output goes to
 `docs/_build/html/`.
@@ -129,7 +129,7 @@ Build the documentation with `make -C docs html`; the output goes to
 - Keep each pull request focused on one change, and describe what it does and
   why.
 - Add or update tests for any behaviour you change, and make sure
-  `pytest tests` passes. CI runs the tests on Python 3.8 to 3.13.
+  `pytest tests` passes. CI runs the tests on Python 3.10 to 3.14.
 - Add an entry under `[Unreleased]` in [`CHANGES.md`](CHANGES.md) for
   user-visible changes. The changelog follows
   [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).

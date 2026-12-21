@@ -64,7 +64,7 @@ See [CHANGES.md](CHANGES.md) for the full history and how to restore the old beh
 
 ## Requirements
 
-- Python 3.8 or newer
+- Python 3.10 or newer
 
 ## Installation
 

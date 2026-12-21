@@ -9,6 +9,11 @@ and this project adheres to
 
 ## [1.9.4] - 2026-12-21
 
+### Changed
+
+- LDTk now requires Python 3.10 or newer. Python 3.8 and 3.9 are no longer
+  supported or tested.
+
 ### Fixed
 
 - A corrupted file in the local cache raising a `PermissionError` on Windows,
