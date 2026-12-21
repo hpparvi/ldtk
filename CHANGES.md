@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.9.4] - 2026-12-21
 
 ### Fixed
 
@@ -310,16 +310,3 @@ uploaded to PyPI), accompanying the LDTk paper (Parviainen & Aigrain 2015).
 - `BoxcarFilter` and `TabulatedFilter` passbands.
 - Square-root model and a nonlinear model fix (contributed by R. Wichmann).
 - Offline mode, MPI-aware downloads, and initial Python 3 support.
-
-[Unreleased]: https://github.com/hpparvi/ldtk/compare/v1.9.3...HEAD
-[1.9.3]: https://github.com/hpparvi/ldtk/compare/v1.9.2...v1.9.3
-[1.9.2]: https://github.com/hpparvi/ldtk/compare/v1.9.1...v1.9.2
-[1.9.1]: https://github.com/hpparvi/ldtk/compare/v1.9.0...v1.9.1
-[1.9.0]: https://github.com/hpparvi/ldtk/compare/v1.8.4...v1.9.0
-[1.8.4]: https://github.com/hpparvi/ldtk/compare/v1.7.0...v1.8.4
-[1.7.0]: https://github.com/hpparvi/ldtk/compare/v1.6.3...v1.7.0
-[1.6.3]: https://github.com/hpparvi/ldtk/compare/v1.6...v1.6.3
-[1.6.0]: https://github.com/hpparvi/ldtk/compare/v1.4.0...v1.6
-[1.4.0]: https://github.com/hpparvi/ldtk/compare/v1.3.1...v1.4.0
-[1.3.1]: https://github.com/hpparvi/ldtk/compare/v1.0...v1.3.1
-[1.0]: https://github.com/hpparvi/ldtk/compare/v1.0-beta.5...v1.0
